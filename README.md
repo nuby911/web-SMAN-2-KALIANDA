@@ -1,9 +1,9 @@
 # 🏛️ Website Resmi SMAN 2 Kalianda (SMANDAKA)
 
 [![React](https://img.shields.io/badge/React-18.3-blue.svg)](https://reactjs.org/)
-[![Vite](https://img.shields.io/badge/Vite-6.4-646CFF.svg)](https://vitejs.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6.1-646CFF.svg)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC.svg)](https://tailwindcss.com/)
-[![React Router](https://img.shields.io/badge/React_Router-6.22-CA4245.svg)](https://reactrouter.com/)
+[![React Router](https://img.shields.io/badge/React_Router-6.28-CA4245.svg)](https://reactrouter.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 > **"Unggul dalam Prestasi, Berkarakter Religius, dan Berbudaya Lingkungan dengan Semangat Sakai Sambaiyan"**
@@ -100,7 +100,7 @@ Akses khusus bagi staf pengelola dan Humas TI sekolah melalui rute `/admin/login
 - **Autentikasi Aman & Proteksi Rute**: Sesi login berbasis token lokal terproteksi.
 - **Sidebar Desktop Tetap (*Stationary Fixed Sidebar*)**: Sidebar tetap kokoh di posisinya dan tidak ikut bergulir saat admin melakukan *scroll* pada tabel data yang panjang.
 - **Top Header Navbar Terpadu**:
-  - Informasi profil admin aktif (`AD` - Administrator Humas & TI / Super Admin CMS).
+  - Informasi profil admin aktif (`Admin Humas & TI` / Super Admin CMS, Kepala Sekolah, atau Admin PPDB).
   - Tombol cepat **Buka Web Publik** (buka di tab baru).
   - Tombol **Keluar Portal CMS** dengan dialog konfirmasi logout yang estetik.
 - **Dashboard Overview (`/admin`)**:
@@ -150,15 +150,14 @@ Akses khusus bagi staf pengelola dan Humas TI sekolah melalui rute `/admin/login
 ## 📁 Struktur Direktori Proyek
 
 ```text
-Web-sekolah/
+web-SMAN-2-KALIANDA/
 ├── docs/                        # Dokumentasi teknis proyek
 │   └── PRD.md                   # Product Requirement Document
-├── public/                      # Asset statis publik (favicon, gambar statis)
 ├── src/
 │   ├── components/              # Komponen modular & atomic UI
-│   │   ├── common/              # Komponen global (Navbar, Footer, TopHeaderBar, PageHero)
+│   │   ├── common/              # Navbar, Footer, TopHeaderBar, PageHero, ImageUploadPicker, ScrollReveal
 │   │   ├── feedback/            # Toast notifikasi & ErrorBoundary
-│   │   ├── home/                # Komponen beranda (HeroSection, Stats, NewsSection, dll)
+│   │   ├── home/                # Komponen beranda (HeroSection, StatsWidget, NewsSection, GalleryPreview, dll)
 │   │   ├── ui/                  # Primitif UI (Badge, Button, Card, Modal, Table)
 │   │   └── index.js             # Re-export agregator
 │   ├── config/                  # Konfigurasi aplikasi & metadata sekolah
@@ -170,6 +169,7 @@ Web-sekolah/
 │   ├── data/                    # Master Mock & Initial Seed Data Terpisah
 │   │   ├── newsData.js          # Data awal berita & pengumuman
 │   │   ├── extracurricularData.js # Data awal ekstrakurikuler
+│   │   ├── messageData.js       # Data awal pesan & permohonan informasi publik
 │   │   ├── profileData.js       # Data guru, fasilitas, dan galeri kegiatan
 │   │   ├── ppdbData.js          # Data gelombang dan formulir PPDB
 │   │   └── index.js             # Central data barrel export
@@ -182,7 +182,7 @@ Web-sekolah/
 │   │   ├── AdminLayout.jsx      # Layout portal admin (Fixed Sidebar + Sticky Header)
 │   │   └── index.js
 │   ├── pages/                   # Halaman rute aplikasi
-│   │   ├── Admin/               # Halaman portal admin (Dashboard, PPDB, Berita, Ekskul)
+│   │   ├── Admin/               # AdminLogin, DashboardOverview, ManageNews, ManageExtracurricular, ManagePPDB, ManagePPDBSettings, ManageMessages, AdminSettings
 │   │   ├── Contact/             # Halaman kontak & pengaduan
 │   │   ├── Extracurricular/     # Halaman katalog ekstrakurikuler
 │   │   ├── Gallery/             # Halaman galeri dokumentasi
@@ -197,6 +197,7 @@ Web-sekolah/
 │   ├── services/                # Layanan Bisnis & CRUD Modular
 │   │   ├── newsService.js       # Operasi data berita
 │   │   ├── extracurricularService.js # Operasi data ekstrakurikuler
+│   │   ├── messageService.js    # Operasi data pesan kontak & ekspor
 │   │   ├── ppdbService.js       # Operasi data & jadwal gelombang PPDB
 │   │   ├── storageService.js    # Persistence engine & event bus
 │   │   ├── dataService.js       # Facade modul terpusat
@@ -228,10 +229,10 @@ Pastikan komputer Anda telah terinstal:
 ### 💻 1. Clone & Instalasi Dependensi
 ```bash
 # Clone repositori ini
-git clone https://github.com/USERNAME_ANDA/NAMA_REPO.git
+git clone https://github.com/nuby911/web-SMAN-2-KALIANDA.git
 
 # Masuk ke direktori proyek
-cd NAMA_REPO
+cd web-SMAN-2-KALIANDA
 
 # Install seluruh paket dependensi
 npm install
@@ -257,11 +258,11 @@ File siap rilis akan terkompilasi ke dalam folder `/dist` dengan optimasi *minif
 
 Untuk masuk ke panel pengelolaan konten, kunjungi URL: **`http://localhost:5173/admin/login`**
 
-| Kolom | Nilai Demo |
-| :--- | :--- |
-| **Username / Email** | `admin` *(atau: `admin@smanegeri2kalianda.sch.id`)* |
-| **Password** | `password123` *(atau: `admin123`)* |
-| **Level Akses** | Super Admin Humas & TI |
+| Peran | Username | Email | Password Demo |
+| :--- | :--- | :--- | :--- |
+| **Super Admin CMS** (`Admin Humas & TI`) | `admin` | `admin@smanegeri2kalianda.sch.id` | `admin123` |
+| **Kepala Sekolah** | `kepsek` | `kepsek@smanegeri2kalianda.sch.id` | `admin123` |
+| **Admin PPDB** | `panitia.ppdb` | `ppdb@smanegeri2kalianda.sch.id` | `admin123` |
 
 *(Data disimpan secara lokal di browser via LocalStorage sehingga aman dicoba tanpa memerlukan koneksi backend database eksternal).*
 
@@ -320,7 +321,7 @@ Website ini dirancang, dibangun, dan dikembangkan oleh:
 
 ## 📄 Lisensi
 
-Proyek ini dilisensikan di bawah lisensi [MIT License](LICENSE). Anda bebas menggunakan, mengembangkan, dan memodifikasinya untuk kebutuhan institusi pendidikan.
+Proyek ini dirilis dengan **MIT License**. Anda bebas menggunakan, mengembangkan, dan memodifikasinya untuk kebutuhan institusi pendidikan.
 
 ---
 
